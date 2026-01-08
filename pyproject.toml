@@ -1,0 +1,88 @@
+[project]
+name = "uplink_exemplar"
+dynamic = ["version"]
+description = "Description for project."
+authors = [
+    {name = "Jane Doe", email = "jane_doe@imperial.ac.uk"}
+]
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+
+dependencies = [
+    "flask>=3.1.2",
+    "pydantic>=2.12.5",
+    "uplink>=0.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.9",
+    "mypy>=1.19.0",
+    "pip-tools>=7.5.2",
+    "pre-commit>=4.5.0",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+    "types-requests>=2.32.4.20250913",
+]
+
+
+[tool.mypy]
+disallow_any_explicit = true
+disallow_any_generics = true
+warn_unreachable = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+exclude = [".venv/", "docs/"]
+ignore_missing_imports = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = [
+  "uplink.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "uplink_exemplar.api_server"
+ignore_errors = true
+
+[tool.pytest.ini_options]
+addopts = "-v -p no:warnings --cov=uplink_exemplar --cov-branch --cov-report=html --cov-report=xml --doctest-modules --ignore=uplink_exemplar/__main__.py --ignore=docs/"
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "D",   # pydocstyle
+    "E",   # pycodestyle
+    "F",   # Pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "RUF", # ruff
+]
+pydocstyle.convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "D100", # Missing docstring in public module
+    "D104", # Missing docstring in public package
+]
+
+[build-system]
+requires = ["setuptools>=78", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["uplink_exemplar"]
+
+[tool.setuptools_scm]
